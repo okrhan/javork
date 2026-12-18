@@ -1,0 +1,10 @@
+.auth-form{display:grid;gap:12px;text-align:left;margin-top:18px}
+.auth-form label{display:grid;gap:6px;font-size:13px;color:#4f6358;font-weight:600}
+.auth-form input,.auth-form select{font:inherit;border:1px solid #d5e2da;border-radius:9px;padding:12px 13px;background:#fff;color:#14271f}
+.auth-form input:focus,.auth-form select:focus{outline:2px solid #8edac5;outline-offset:1px}
+.auth-form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.auth-form button{border:0;cursor:pointer;font:inherit;color:#fff}
+.auth-error{background:#fff0ed;color:#9c3e2f;padding:11px 13px;border-radius:9px;font-size:14px;text-align:left}
+.auth-error:empty{display:none}
+.auth-hint{font-size:13px;color:#627469;margin:0}
+@media(max-width:520px){.auth-form .row{grid-template-columns:1fr}}
