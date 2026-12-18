@@ -126,7 +126,8 @@ actions['store-dashboard'] = el => { S.scope = el.dataset.id; S.group = 'all'; S
 actions['brand-dashboard'] = el => { S.scope = 'all'; S.group = el.dataset.brand; S.maker = 'all'; go('dashboard'); };
 
 function demoNotice() {
-  return S.org.demo ? '<div class="notice demo-notice"><b>Demo iş məkanı</b> · 2 mağaza, 6 aylıq simulyasiya edilmiş məlumatlar. Bu nüsxə yalnız sizindir və 12 saat sonra silinir. <a href="/register">Öz iş məkanını yarat</a></div>' : '';
+  return S.org.demo ? '<div class="notice demo-notice"><b>Demo iş məkanı</b> · 2 mağaza, 6 aylıq simulyasiya edilmiş məlumatlar. Bu nüsxə yalnız sizindir və 12 saat sonra silinir. <a href="/register">Öz iş məkanını yarat</a></div>'
+    : !S.products.length ? '<div class="notice"><b>İş məkanınız hələ boşdur</b> — rəqəmlər ilk satışdan sonra görünəcək. Başlamaq üçün <button class="link" data-action="nav" data-view="import">Excel-dən məhsulları idxal edin</button> və ya <button class="link" data-action="add-product">məhsul əlavə edin</button>. Nümunə rəqəmlərə baxmaq üçün demonu gizli (incognito) pəncərədə açın: <b>javork.vercel.app/demo</b></div>' : '';
 }
 
 // ---------------- Stores ----------------
