@@ -628,7 +628,11 @@ async function boot() {
   try {
     if (DEMO) {
       const me = await fetch('/api/auth/me', { credentials: 'same-origin' });
-      if (me.ok && !(await me.json()).org.demo) { location.replace('/app'); return; }
+      if (me.ok && !(await me.json()).org.demo) {
+        $('#page').innerHTML = '<div class="card"><h2>Siz öz hesabınızla daxil olmusunuz</h2><p class="muted">Demo ayrıca nümunə iş məkanıdır (2 mağaza, 6 aylıq satış). Onu görmək üçün hesabınızdan çıxın — məlumatlarınız silinmir. Və ya demonu brauzerin gizli (incognito) pəncərəsində açın.</p><div class="actions" style="margin-top:14px">' + btn('Çıxış edib demonu aç', 'demo-switch', 'primary') + '<a class="btn" href="/app">Öz iş məkanıma qayıt</a></div></div>';
+        actions['demo-switch'] = async () => { await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' }); location.reload(); };
+        return;
+      }
       if (!me.ok) { $('#page').innerHTML = '<div class="card"><h2>Demo hazırlanır…</h2><p class="muted">2 mağaza və 6 aylıq nümunə məlumat yaradılır.</p></div>'; await api('/api/demo', { method: 'POST' }); }
     }
     await loadBoot();
